@@ -1,0 +1,81 @@
+<html>
+
+<head>
+    <title>Validasi Input Nama</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        .box {
+            width: 300px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 6px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        #pesan {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h3>Form Input Nama</h3>
+
+        <form name="formku" onsubmit="return cekNama(this)">
+            Nama:
+            <input type="text" name="nama" id="nama">
+
+            <button type="submit">Kirim</button>
+        </form>
+
+        <p id="pesan"></p>
+    </div>
+
+    <script>
+        function cekNama(form) {
+            let nama = form.nama.value;
+
+            if (nama == "") {
+                alert("Nama harus diisi!");
+                form.nama.focus();
+                return false;
+            }
+
+            document.getElementById("pesan").innerHTML =
+                "Terima kasih, " + nama + "!";
+            document.getElementById("pesan").style.color = "green";
+
+            return false; // agar tidak reload halaman
+        }
+    </script>
+
+</body>
+
+</html>

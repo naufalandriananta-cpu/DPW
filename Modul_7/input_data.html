@@ -1,0 +1,27 @@
+<html>
+<head>
+    <title>Input Nama Sederhana</title>
+</head>
+
+<body>
+
+    <h2>Program Input Nama</h2>
+    <p id="hasil">Menunggu input...</p>
+
+    <button onclick="inputNama()">Masukkan Nama</button>
+
+    <script>
+        function inputNama() {
+            var nama = prompt("Siapa nama Anda?");
+
+            if (nama == "" || nama == null) {
+                document.getElementById("hasil").innerHTML = "Anda belum memasukkan nama.";
+            } else {
+                document.getElementById("hasil").innerHTML = "Hai, " + nama + "!";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

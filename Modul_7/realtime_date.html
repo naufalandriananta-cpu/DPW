@@ -1,0 +1,63 @@
+<html>
+
+<head>
+    <title>Jam Real-time</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #clock {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        #ucapan {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body onload="tampilkanWaktu()">
+
+    <h2>Waktu Saat Ini</h2>
+    <div id="clock"></div>
+    <div id="ucapan"></div>
+
+    <script>
+        function tampilkanWaktu() {
+            setInterval(() => {
+                const sekarang = new Date();
+
+                // Format waktu
+                const waktu = sekarang.toLocaleTimeString('id-ID');
+                const tanggal = sekarang.toLocaleDateString('id-ID');
+
+                document.getElementById("clock").innerHTML = waktu + "<br>" + tanggal;
+
+                // Ucapan berdasarkan jam
+                let jam = sekarang.getHours();
+                let ucapan = "";
+
+                if (jam < 12) {
+                    ucapan = "Selamat Pagi ☀️";
+                } else if (jam < 18) {
+                    ucapan = "Selamat Siang 🌤️";
+                } else {
+                    ucapan = "Selamat Malam 🌙";
+                }
+
+                document.getElementById("ucapan").innerHTML = ucapan;
+            }, 1000);
+        }
+    </script>
+
+</body>
+
+</html>

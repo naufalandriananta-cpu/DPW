@@ -1,0 +1,25 @@
+<html>
+<head>
+    <title>Contoh JavaScript Sederhana</title>
+</head>
+
+<body>
+
+    <h2>Contoh JavaScript</h2>
+    <p id="teks">Klik tombol di bawah</p>
+
+    <button onclick="tampilPesan()">Klik Saya</button>
+
+    <script>
+        // Menampilkan alert
+        alert("Hallo!");
+
+        // Fungsi saat tombol diklik
+        function tampilPesan() {
+            alert("Tombol berhasil diklik!");
+            document.getElementById("teks").innerHTML = "Teks sudah berubah!";
+        }
+    </script>
+
+</body>
+</html>

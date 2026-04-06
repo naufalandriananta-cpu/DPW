@@ -1,0 +1,61 @@
+<html>
+
+<head>
+    <title>Pilihan Musik</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        .box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            width: 300px;
+            border-radius: 8px;
+        }
+
+        h3 {
+            margin-top: 0;
+        }
+
+        #hasil {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h3>Pilih Musik Favorit</h3>
+
+        <form name="formTes">
+            <input type="radio" name="radioMusik" value="Jazz" onclick="info()"> Jazz<br>
+            <input type="radio" name="radioMusik" value="Keroncong" onclick="info()"> Keroncong<br>
+            <input type="radio" name="radioMusik" value="Dangdut" onclick="info()"> Dangdut<br>
+            <input type="radio" name="radioMusik" value="Lainnya" onclick="info()"> Lainnya<br>
+        </form>
+
+        <p id="hasil">Belum memilih musik</p>
+    </div>
+
+    <script>
+        function info() {
+            var pilihan = document.formTes.radioMusik;
+
+            for (var i = 0; i < pilihan.length; i++) {
+                if (pilihan[i].checked) {
+                    document.getElementById("hasil").innerHTML =
+                        "Anda memilih: " + pilihan[i].value;
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

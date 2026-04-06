@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grid 2 Sederhana</title>
+    <style>
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background-color: lightblue;
+            padding: 10px;
+        }
+
+        .item {
+            background-color: white;
+            border: 1px solid black;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .item1 {
+            grid-row: span 2;
+        }
+
+        .item2 {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Grid Layout Sederhana</h2>
+
+    <div class="grid">
+        <div class="item item1">1</div>
+        <div class="item item2">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+    </div>
+
+    <p>Item 1 memanjang ke bawah (row).</p>
+    <p>Item 2 memanjang ke samping (column).</p>
+
+</body>
+</html>

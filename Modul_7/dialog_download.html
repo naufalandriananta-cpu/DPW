@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Progress Download Sederhana</title>
+
+    <!-- jQuery & jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        #progressbar {
+            margin-top: 10px;
+        }
+
+        .progress-label {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Simulasi Download</h2>
+    <button id="startBtn">Mulai Download</button>
+    <button id="resetBtn">Reset</button>
+
+    <!-- Dialog -->
+    <div id="download-dialog" title="Download File">
+        <div class="progress-label">Siap untuk download...</div>
+        <div id="progressbar"></div>
+    </div>
+
+    <script>
+        $(function () {
+
+            var progressbar = $("#progressbar"),
+                progressLabel = $(".progress-label"),
+                timer;
+
+            // Inisialisasi progressbar
+            progressbar.progressbar({
+                value: 0,
+                change: function () {
+                    progressLabel.text("Progress: " + progressbar.progressbar("value") + "%");
+                },
+                complete: function () {
+                    progressLabel.text("✅ Download selesai!");
+                }
+            });
+
+            // Fungsi progress
+            function jalan() {
+                timer = setInterval(function () {
+                    var val = progressbar.progressbar("value");
+                    progressbar.progressbar("value", val + 5);
+
+                    if (val >= 100) {
+                        clearInterval(timer);
+                    }
+                }, 200);
+            }
+
+            // Dialog
+            $("#download-dialog").dialog({
+                autoOpen: false,
+                modal: true
+            });
+
+            // Tombol mulai
+            $("#startBtn").click(function () {
+                progressbar.progressbar("value", 0);
+                $("#download-dialog").dialog("open");
+                jalan();
+            });
+
+            // Tombol reset
+            $("#resetBtn").click(function () {
+                clearInterval(timer);
+                progressbar.progressbar("value", 0);
+                progressLabel.text("Di-reset...");
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

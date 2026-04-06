@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Selector</title>
+    <style>
+        /* Selektor elemen */
+        p {
+            text-align: center;
+            color: aqua;
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        /* Selektor ID */
+        #kalimat {
+            text-align: left;
+            color: red;
+            background-color: #eee;
+        }
+
+        /* Selektor class */
+        .center {
+            color: chocolate;
+        }
+
+        /* Selektor gabungan (p + class) */
+        p.tengah {
+            color: purple;
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+
+    <p>Ini paragraf biasa.</p>
+
+    <p id="kalimat">Ini paragraf dengan ID.</p>
+
+    <p class="center">Ini paragraf dengan class.</p>
+
+    <p class="tengah">Ini paragraf gabungan selector.</p>
+
+</body>
+</html>

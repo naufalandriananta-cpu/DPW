@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dialog jQuery Variasi Sederhana</title>
+
+    <!-- jQuery & jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #2ecc71;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Contoh Dialog jQuery UI</h2>
+    <p>Klik tombol untuk menampilkan dialog.</p>
+
+    <!-- Dialog -->
+    <div id="dialogKu" title="Pesan">
+        <p>Ini adalah dialog sederhana dengan tombol aksi.</p>
+    </div>
+
+    <!-- Tombol -->
+    <button id="btnBuka">Buka Dialog</button>
+
+    <script>
+        $(function () {
+
+            // Inisialisasi dialog
+            $("#dialogKu").dialog({
+                autoOpen: false, // tidak langsung muncul
+                modal: true, // background tidak bisa diklik
+                show: { effect: "fade", duration: 400 },
+                hide: { effect: "fade", duration: 400 },
+
+                buttons: {
+                    "OK": function () {
+                        alert("Anda menekan OK");
+                        $(this).dialog("close");
+                    },
+                    "Tutup": function () {
+                        $(this).dialog("close");
+                    }
+                }
+            });
+
+            // Event tombol buka
+            $("#btnBuka").click(function () {
+                $("#dialogKu").dialog("open");
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

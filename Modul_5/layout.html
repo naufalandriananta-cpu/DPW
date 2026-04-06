@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Layout Grid Sederhana</title>
+    <style>
+        .grid {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "menu main"
+                "footer footer";
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .header { 
+            grid-area: header; 
+            background: lightblue; 
+            padding: 10px;
+        }
+
+        .menu { 
+            grid-area: menu; 
+            background: lightgreen; 
+            padding: 10px;
+        }
+
+        .main { 
+            grid-area: main; 
+            background: lightyellow; 
+            padding: 10px;
+        }
+
+        .footer { 
+            grid-area: footer; 
+            background: lightgray; 
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid">
+        <div class="header">Header</div>
+        <div class="menu">Menu</div>
+        <div class="main">Konten</div>
+        <div class="footer">Footer</div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<html>
+<head>
+    <title>Confirm Box Sederhana</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        #demo {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Contoh Confirm Box</h2>
+    <button onclick="konfirmasi()">Logout</button>
+
+    <p id="demo">Status akan muncul di sini...</p>
+
+    <script>
+        function konfirmasi() {
+            let hasil = confirm("Yakin ingin logout?");
+
+            if (hasil) {
+                document.getElementById("demo").innerHTML = "✅ Anda memilih OK";
+                document.getElementById("demo").style.color = "green";
+            } else {
+                document.getElementById("demo").innerHTML = "❌ Anda memilih Cancel";
+                document.getElementById("demo").style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>

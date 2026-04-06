@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Menu jQuery Sederhana</title>
+
+    <!-- jQuery & jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        .ui-menu {
+            width: 220px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Menu Navigasi jQuery</h2>
+
+    <!-- PERBAIKAN: id tidak boleh pakai spasi -->
+    <ul id="menu">
+        <li><div>🏠 Beranda</div></li>
+
+        <li>
+            <div>📦 Produk</div>
+            <ul>
+                <li><div>Elektronik</div></li>
+                <li><div>Pakaian</div></li>
+                <li><div>Otomotif</div></li>
+            </ul>
+        </li>
+
+        <li><div>📞 Kontak</div></li>
+
+        <li class="ui-state-disabled">
+            <div>🚧 Segera Hadir</div>
+        </li>
+    </ul>
+
+    <script>
+        $(function () {
+            $("#menu").menu();
+        });
+    </script>
+
+</body>
+
+</html>
