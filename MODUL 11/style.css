@@ -1,0 +1,367 @@
+/* =====================================================
+   Modul 11 & 12 - Minimalist Low Visibility Theme
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fbfbfb;
+    color: #444;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+/* ===== Navigation ===== */
+.navbar {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 12px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .brand {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: -0.3px;
+}
+
+.navbar .brand span {
+    font-weight: 400;
+    color: #888;
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #000;
+    background: #f4f4f4;
+}
+
+/* ===== Page Header ===== */
+.page-header {
+    text-align: left;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.page-header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 4px;
+}
+
+.page-header p {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* ===== Cards / Panels ===== */
+.card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.card.form-card {
+    max-width: 520px;
+    margin: 0;
+}
+
+/* ===== Search Box ===== */
+.search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    max-width: 400px;
+}
+
+.search-bar input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.search-bar input[type="text"]:focus {
+    border-color: #aaa;
+}
+
+.search-bar button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background: #eee;
+}
+
+/* ===== Action Buttons Area ===== */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #333;
+    color: #fff;
+    border-color: #333;
+}
+.btn-primary:hover { background: #555; }
+
+.btn-success {
+    background: #f4f4f4;
+    color: #333;
+    border-color: #ddd;
+}
+.btn-success:hover { background: #eee; }
+
+.btn-warning {
+    background: #f4f4f4;
+    color: #333;
+    border-color: #ddd;
+}
+.btn-warning:hover { background: #eee; }
+
+.btn-danger {
+    background: #fff;
+    color: #c00;
+    border-color: #faa;
+}
+.btn-danger:hover { background: #fee; }
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+}
+
+/* ===== Tables ===== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.data-table thead {
+    background: #f9f9f9;
+}
+
+.data-table th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 500;
+    color: #555;
+    border-bottom: 1px solid #ddd;
+}
+
+.data-table td {
+    padding: 10px 12px;
+    color: #444;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table tbody tr:hover {
+    background: #fdfdfd;
+}
+
+.data-table .action-links {
+    display: flex;
+    gap: 6px;
+}
+
+/* ===== Forms ===== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="tel"],
+.form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #999;
+}
+
+.form-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+    text-align: center;
+    padding: 32px 20px;
+    color: #888;
+}
+
+.empty-state .icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+}
+
+/* ===== Alert Messages ===== */
+.alert {
+    padding: 10px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.alert-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+/* ===== Stats Cards (Index Page) ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: left;
+    text-decoration: none;
+    display: block;
+    color: #333;
+}
+
+.stat-card:hover {
+    border-color: #ddd;
+    background: #fafafa;
+}
+
+.stat-card .stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #888;
+}
+
+.stat-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 4px;
+}
+
+.stat-card .stat-label {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: left;
+    padding: 20px 0;
+    margin-top: 30px;
+    color: #999;
+    font-size: 0.8rem;
+    border-top: 1px solid #eee;
+}
